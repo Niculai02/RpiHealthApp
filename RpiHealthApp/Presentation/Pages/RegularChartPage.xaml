@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RpiHealthApp.Presentation.Pages.RegularChartPage"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+             xmlns:vm ="clr-namespace:RpiHealthApp.Presentation.ViewModels"
+             x:DataType="vm:HistoryViewModel">
+    <VerticalStackLayout>
+
+        <!--<Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Label
+                HorizontalOptions="End"
+                HorizontalTextAlignment="End"
+                Grid.Column="0"
+                Text="HR: "/>
+
+            <Label 
+                FontAttributes="Bold"
+                Grid.Column="1"
+                HorizontalOptions="Start"
+                HorizontalTextAlignment="Start"
+                Text="{Binding AvgHr}"/>
+
+            <Label
+                HorizontalOptions="End"
+                HorizontalTextAlignment="End"
+                Grid.Column="2"
+                Text="SpO2: "/>
+
+            <Label
+                FontAttributes="Bold"
+                HorizontalOptions="Start"
+                HorizontalTextAlignment="Start"
+                Grid.Column="3"
+                Text="{Binding AvgSpo2} "/>
+        </Grid>-->
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <lvc:CartesianChart
+                Grid.Column="0"
+                VerticalOptions="Start"
+                x:Name="MainChart"
+                WidthRequest="700"
+                HeightRequest="340"
+                Grid.Row="0"
+                Series="{Binding Series}"
+                XAxes="{Binding ScrollableAxes}"
+                ZoomMode="X"
+                DrawMargin="{Binding Margin}"
+                UpdateStartedCommand="{Binding ChartUpdatedCommand}">
+            </lvc:CartesianChart>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Label
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End"
+                    Grid.Row="0"
+                    Text="Avg. HR: "/>
+
+                <Label 
+                    FontAttributes="Bold"
+                    Grid.Row="1"
+                    VerticalOptions="Start"
+                    VerticalTextAlignment="Start"
+                    TextColor="#903741"
+                    FontSize="25"
+                    Text="{Binding AvgHr}"/>
+
+                <Label
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End"
+                    Grid.Row="2"
+                    Text="Avg. SpO2: "/>
+
+                <Label
+                    FontAttributes="Bold"
+                    VerticalOptions="Start"
+                    VerticalTextAlignment="Start"
+                    TextColor="#903741"
+                    Grid.Row="3"
+                    FontSize="25"
+                    Text="{Binding AvgSpo2} "/>
+
+            </Grid>
+
+
+        </Grid>
+        
+        
+    
+        <!--<Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <lvc:CartesianChart
+                
+                x:Name="MainChart"
+                WidthRequest="700"
+                HeightRequest="350"
+                Grid.Row="0"
+                Series="{Binding Series}"
+                XAxes="{Binding ScrollableAxes}"
+                ZoomMode="X"
+                DrawMargin="{Binding Margin}"
+                UpdateStartedCommand="{Binding ChartUpdatedCommand}">
+            </lvc:CartesianChart>
+
+            --><!--<lvc:CartesianChart
+                WidthRequest="500"
+                HeightRequest="70"
+                x:Name="ScrollBarChart"
+                Grid.Row="1"
+                Series="{Binding ScrollbarSeries}"
+                DrawMargin="{Binding Margin}"
+                Sections="{Binding Thumbs}"
+                XAxes="{Binding InvisibleX}"
+                YAxes="{Binding InvisibleY}"
+                PressedCommand="{Binding PointerDownCommand}"
+                MovedCommand="{Binding PointerMoveCommand}"
+                ReleasedCommand="{Binding PointerUpCommand}"
+                TooltipPosition="Hidden">
+            </lvc:CartesianChart>--><!--
+            
+        </Grid>-->
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RpiHealthApp.Presentation.Pages.LiveChartPage"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+             xmlns:vm ="clr-namespace:RpiHealthApp.Presentation.ViewModels"
+             x:DataType="vm:LiveChartViewModel">
+    <VerticalStackLayout>
+
+        <!--<Grid Margin="0,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button
+            x:Name="Start"
+            Grid.Column ="0"
+            Text="Start"
+            FontSize="10"
+            HeightRequest="35"
+            WidthRequest="70"
+            BackgroundColor="#903741"
+            CornerRadius="30"
+            FontAttributes="Bold"
+            Command="{Binding startMonitoringCommand}"/>
+
+            <Button
+            Grid.Column ="1"
+            Text="Stop"
+            FontSize="10"
+            HeightRequest="35"
+            WidthRequest="70"
+            BackgroundColor="#903741"
+            CornerRadius="30"
+            FontAttributes="Bold"
+            Command="{Binding stopMonitoringCommand}"/>
+
+            <Label
+                Grid.Column="2"
+                Text="HR: "/>
+
+            <Label 
+                Grid.Column="3"
+                Text="{Binding HeartRate}"/>
+            
+            <Label
+                Grid.Column="4"
+                Text="SpO2: "/>
+
+            <Label
+                Grid.Column="5"
+                Text="{Binding Spo2} "/>
+
+        </Grid>-->
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <lvc:CartesianChart
+                Grid.Column="0"
+                WidthRequest="700"
+                HeightRequest="400"
+                SyncContext="{Binding Sync}"
+                Series="{Binding Series}"
+                XAxes="{Binding XAxes}">
+            </lvc:CartesianChart>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="4*"/>
+                </Grid.RowDefinitions>
+
+                <Button
+                    VerticalOptions="Start"
+                    HorizontalOptions="Start"
+                    x:Name="Start"
+                    Grid.Row ="0"
+                    Text="Start"
+                    FontSize="10"
+                    HeightRequest="35"
+                    WidthRequest="70"
+                    BackgroundColor="#903741"
+                    CornerRadius="30"
+                    FontAttributes="Bold"
+                    Command="{Binding startMonitoringCommand}"/>
+
+                <Button
+                    Grid.Row ="1"
+                    Text="Stop"
+                    FontSize="10"
+                    HeightRequest="35"
+                    WidthRequest="70"
+                    BackgroundColor="#903741"
+                    CornerRadius="30"
+                    FontAttributes="Bold"
+                    Command="{Binding stopMonitoringCommand}"/>
+
+                <Label
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End"
+                    Grid.Row="2"
+                    Text="HR: "/>
+
+                <Label
+                    VerticalOptions="Start"
+                    VerticalTextAlignment="Start"
+                    Grid.Row="3"
+                    TextColor="#903741"
+                    FontSize="25"
+                    FontAttributes="Bold"
+                    Text="{Binding HeartRate}"/>
+
+                <Label
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End"
+                    Grid.Row="4"
+                    Text="SpO2: "/>
+
+                <Label
+                    VerticalOptions="Start"
+                    VerticalTextAlignment="Start"
+                    Grid.Row="5"
+                    TextColor="#903741"
+                    FontSize="25"
+                    FontAttributes="Bold"
+                    Text="{Binding Spo2} "/>
+            </Grid>
+            
+            
+
+        </Grid>
+
+        
+    </VerticalStackLayout>
+</ContentPage>

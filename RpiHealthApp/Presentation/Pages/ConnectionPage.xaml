@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RpiHealthApp.Presentation.Pages.ConnectionPage"
+             xmlns:vm ="clr-namespace:RpiHealthApp.Presentation.ViewModels"
+             x:DataType="vm:ConnectionViewModel">
+    <VerticalStackLayout>
+        <Label 
+            HorizontalOptions="Center"
+            Margin="0,10,0,0"
+            Text="Find a RPI Health device"
+            TextColor="Black"
+            FontAttributes="Bold"
+            FontSize="25"/>
+
+        <Label 
+            HorizontalOptions="Center"
+            Margin="0,50,0,0"
+            TextColor="Black"
+            Text="Make sure a device is nearby and &#10;   connected to a power supply!"
+            FontSize="15">
+        </Label>
+
+        <Button
+            Margin="0,20,0,0"
+            HeightRequest="50"
+            WidthRequest="200"
+            CornerRadius="30"
+            FontAttributes="Bold"
+            BackgroundColor="#903741"
+            Text="Scan for device"
+            Command="{Binding scanForDeviceCommand}"/>
+
+        <ActivityIndicator
+            IsRunning="{Binding IsScanning}"
+            Color="#903741"
+            BackgroundColor="Transparent"/>
+
+
+        <Label 
+            Text="RPI Health device found!"
+            HorizontalOptions="Center"
+            IsVisible="{Binding FoundDevice}"/>
+
+        <Button
+            Margin="0,20,0,0"
+            HeightRequest="50"
+            WidthRequest="200"
+            CornerRadius="30"
+            FontAttributes="Bold"
+            BackgroundColor="#903741"
+            Text="Connect to device"
+            IsVisible="{Binding FoundDevice}"
+            Command="{Binding connectCommand}"/>
+
+        <ActivityIndicator 
+            IsRunning="{Binding IsConnecting}"
+            IsVisible="{Binding FoundDevice}"
+            Color="#903741"
+            BackgroundColor="Transparent"/>
+
+        <Label 
+            Text="Device connected succesfully!"
+            HorizontalOptions="Center"
+            IsVisible="{Binding DeviceConnected}"/>
+
+        <Button
+            Margin="0,20,0,0"
+            HeightRequest="50"
+            WidthRequest="200"
+            CornerRadius="30"
+            FontAttributes="Bold"
+            BackgroundColor="#903741"
+            Text="Show live data"
+            IsVisible="{Binding DeviceConnected}"
+            Command="{Binding goToLiveChartCommand}"
+                />
+
+    </VerticalStackLayout>
+</ContentPage>

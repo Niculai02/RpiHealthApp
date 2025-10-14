@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm ="clr-namespace:RpiHealthApp.Presentation.ViewModels"
+             x:DataType="vm:IntroViewModel"
+             x:Class="RpiHealthApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout>
+            <Label 
+                HorizontalOptions="Center"
+                Margin="0,50,0,0"
+                Text="Welcome to RPI Health App"
+                TextColor="Black"
+                FontAttributes="Bold"
+                FontSize="25"/>
+
+            <Image
+                HeightRequest="80"
+                Source="heart.png"
+                Margin="0,50,0,0"
+                InputTransparent="True"/>
+
+            <Label 
+                HorizontalOptions="Center"
+                Text="     Connect to your health monitoring device to get &#10;
+        real-time data on your ECG, SpO2 and heart &#10;                             
+             rate.
+                &#10; &#10; 
+                
+                         OR
+                &#10; &#10;
+      Access your historical health data at any time. 
+    &#10;    Review your previous ECG, SpO2, and heart rate 
+                &#10;      records to track your progress and share with 
+    &#10;                          your healthcare provider."
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center"
+                TextColor="Black"
+                Margin="0,50,0,0"
+                FontSize="15"/>
+
+            <Button
+                Margin="0,20,0,0"
+                HeightRequest="50"
+                WidthRequest="200"
+                CornerRadius="30"
+                FontAttributes="Bold"
+                BackgroundColor="#903741"
+                Text="Connection Page"
+                Command="{Binding goToConnectionPageCommand}"/>
+
+            <Button
+                Margin="0,20,0,0"
+                HeightRequest="50"
+                WidthRequest="200"
+                CornerRadius="30"
+                Text="History Page"
+                FontAttributes="Bold"
+                BackgroundColor="#903741"
+                Command="{Binding goToHistoryPageCommand}"/>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

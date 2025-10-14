@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RpiHealthApp</name>
+    </assembly>
+    <members>
+        <member name="T:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.Message">
+            <inheritdoc cref="F:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.message"/>
+        </member>
+        <member name="P:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.IsScanning">
+            <inheritdoc cref="F:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.isScanning"/>
+        </member>
+        <member name="P:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.FoundDevice">
+            <inheritdoc cref="F:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.foundDevice"/>
+        </member>
+        <member name="F:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel._scanForDeviceCommand">
+            <summary>The backing field for <see cref="P:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.scanForDeviceCommand"/>.</summary>
+        </member>
+        <member name="P:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.scanForDeviceCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:RpiHealthApp.Presentation.ViewModels.ConnectionViewModel.scanForDevice"/>.</summary>
+        </member>
+        <member name="T:RpiHealthApp.Presentation.ViewModels.IntroViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="F:RpiHealthApp.Presentation.ViewModels.IntroViewModel._goToConnectionPageCommand">
+            <summary>The backing field for <see cref="P:RpiHealthApp.Presentation.ViewModels.IntroViewModel.goToConnectionPageCommand"/>.</summary>
+        </member>
+        <member name="P:RpiHealthApp.Presentation.ViewModels.IntroViewModel.goToConnectionPageCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:RpiHealthApp.Presentation.ViewModels.IntroViewModel.goToConnectionPage"/>.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Message">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Message" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsScanning">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsScanning" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FoundDevice">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FoundDevice" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Message">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Message" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsScanning">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsScanning" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FoundDevice">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FoundDevice" generated properties.</summary>
+        </member>
+    </members>
+</doc>

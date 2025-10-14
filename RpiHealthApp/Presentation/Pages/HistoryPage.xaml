@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RpiHealthApp.Presentation.Pages.HistoryPage"
+             xmlns:vm ="clr-namespace:RpiHealthApp.Presentation.ViewModels"
+             x:DataType="vm:HistoryViewModel"
+             Title="HistoryPage">
+    
+        <ScrollView>
+        <VerticalStackLayout>
+            <ListView 
+                HorizontalOptions="Center"
+                BackgroundColor="AntiqueWhite"
+                ItemsSource="{Binding Dates}"
+                SelectedItem="{Binding SelectedDate}"/>
+
+            <Button
+                Margin="0,20,0,0"
+                HeightRequest="50"
+                WidthRequest="200"
+                CornerRadius="30"
+                FontAttributes="Bold"
+                BackgroundColor="#903741"
+                Text="Reload data"
+                Command="{Binding loadDatesCommand}"/>
+
+            <Button
+                Margin="0,20,0,0"
+                HeightRequest="50"
+                WidthRequest="200"
+                CornerRadius="30"
+                FontAttributes="Bold"
+                BackgroundColor="#903741"
+                Text="See Graph"
+                Command="{Binding seeGraphCommand}"/>
+        </VerticalStackLayout>
+
+        </ScrollView>
+        
+
+</ContentPage>
